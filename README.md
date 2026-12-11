@@ -16,11 +16,28 @@ yarn add qrcode-parser
 
 ## Usage
 
+Run this package in a browser. Pass an image `File`, an image URL the browser can fetch, or a raw base64 image string. The promise resolves to the QR code's decoded text.
+
+```html
+<input id="qr-image" type="file" accept="image/*">
+```
+
 ```js
 import qrcodeParser from "qrcode-parser";
 
-qrcodeParser(input);
-// => return promise
+const picker = document.querySelector("#qr-image");
+
+picker.addEventListener("change", async () => {
+  const file = picker.files[0];
+  if (!file) return;
+
+  try {
+    const text = await qrcodeParser(file);
+    console.log(text);
+  } catch (error) {
+    console.error("Could not decode the QR code:", error);
+  }
+});
 ```
 
 ## Contributing
